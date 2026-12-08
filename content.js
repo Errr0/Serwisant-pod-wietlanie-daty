@@ -46,29 +46,47 @@
   }
 
   // Obsługa daty ISO YYYY-MM-DD.
-  function parseISODate(value) {
-    const match = value.trim().match(
-      /^(\d{4})-(\d{2})-(\d{2})$/
-    );
 
-    if (!match) return null;
+function parseISODate(value) {
+  const text = value.trim();
 
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
+  // Format: 2025-09-13
+  let match = text.match(
+    /^(\d{4})-(\d{2})-(\d{2})$/
+  );
 
-    const date = new Date(year, month - 1, day);
-
-    if (
-      date.getFullYear() !== year ||
-      date.getMonth() !== month - 1 ||
-      date.getDate() !== day
-    ) {
-      return null;
-    }
-
-    return date;
+  if (match) {
+    const [, y, m, d] = match;
+    return createValidDate(Number(y), Number(m), Number(d));
   }
+
+  // Format: 07-09-2024 lub 07.09.2024
+  match = text.match(
+    /^(\d{2})[-.](\d{2})[-.](\d{4})$/
+  );
+
+  if (match) {
+    const [, d, m, y] = match;
+    return createValidDate(Number(y), Number(m), Number(d));
+  }
+
+  return null;
+}
+
+function createValidDate(year, month, day) {
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return date;
+}
+
 
   // Dodanie dwóch lat z obsługą 29 lutego.
   function addWarrantyYears(date, years) {
@@ -105,7 +123,7 @@
     const correctSaleCell = getValueCell(
       "Poprawna data sprzedaży"
     );
-
+alert("a")
     const purchaseCell = getValueCell(
       "Data zakupu"
     );
@@ -124,14 +142,14 @@
     const saleDate = parseISODate(
       correctSaleCell.textContent
     );
-
+    alert("aA")
     if (!saleDate) return;
-
+    alert("aAA")
     const warrantyEnd = addWarrantyYears(
       saleDate,
       YEARS_OF_WARRANTY
     );
-
+    
     // Gwarancja wygasa po upływie rocznicy.
     if (today() > warrantyEnd) {
       correctSaleCell.classList.add(HIGHLIGHT_CLASS);
