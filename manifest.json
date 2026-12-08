@@ -1,0 +1,18 @@
+
+{
+  "manifest_version": 3,
+  "name": "Serwisant - Kontrola gwarancji",
+  "version": "1.0.0",
+  "description": "Podświetla daty sprzedaży po upływie 2 lat gwarancji.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://serwisant.online/orders/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
