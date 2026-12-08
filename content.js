@@ -123,7 +123,7 @@ function createValidDate(year, month, day) {
     const correctSaleCell = getValueCell(
       "Poprawna data sprzedaży"
     );
-alert("a")
+
     const purchaseCell = getValueCell(
       "Data zakupu"
     );
@@ -142,9 +142,8 @@ alert("a")
     const saleDate = parseISODate(
       correctSaleCell.textContent
     );
-    alert("aA")
+
     if (!saleDate) return;
-    alert("aAA")
     const warrantyEnd = addWarrantyYears(
       saleDate,
       YEARS_OF_WARRANTY
