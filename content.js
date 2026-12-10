@@ -188,3 +188,25 @@ function createValidDate(year, month, day) {
   });
 
 })();
+
+
+setTimeout(
+function () {
+    const search = document.querySelector('.application-search-query.tt-input');
+
+    if (search) {
+        search.value = '/';
+        // search.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+}, 1000
+);
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const search = document.querySelector('.application-search-query.tt-input');
+
+    if (search) {
+        search.value = '/';
+        // search.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+});
